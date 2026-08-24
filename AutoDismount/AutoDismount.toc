@@ -1,0 +1,5 @@
+## Interface: 11200
+## Title: AutoDismount
+## Notes: Dismounts when interacting with NPCs / objects
+## Author: You
+AutoDismount.lua
