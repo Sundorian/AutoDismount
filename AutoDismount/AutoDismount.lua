@@ -4,25 +4,15 @@ f:RegisterEvent("TAXIMAP_OPENED")
 f:RegisterEvent("UI_ERROR_MESSAGE")
 
 local function DismountIfNeeded()
-    -- Mounts
     for i = 0, 31 do
         local b = GetPlayerBuff(i, "HELPFUL|CANCELABLE")
         if b and b >= 0 then
             local t = GetPlayerBuffTexture(b)
-            if t and t:find("Mount") then
-                CancelPlayerBuff(b)
-                break
+            if t then
+                if t:find("Mount") or t:find("SpiritWolf") then
+                    CancelPlayerBuff(b)
+                end
             end
-        end
-    end
-
-    -- Ghost Wolf / active shapeshift
-    local num = GetNumShapeshiftForms() or 0
-    for i = 1, num do
-        local _, name, isActive = GetShapeshiftFormInfo(i)
-        if isActive then
-            CastShapeshiftForm(i)
-            break
         end
     end
 end
@@ -42,9 +32,11 @@ f:SetScript("OnEvent", function()
         or string.find(m, "while mounted")
         or string.find(m, "not while mounted")
         or string.find(m, "you are mounted")
-        or string.find(m, "ghost wolf") then   -- in case the error mentions the form
+        or string.find(m, "wrong form")
+        or string.find(m, "incorrect form")
+        or string.find(m, "not in that form")
+        or string.find(m, "ghost wolf") then
             DismountIfNeeded()
         end
     end
 end)
---Add Shapeshift support
