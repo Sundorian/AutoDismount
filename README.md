@@ -6,3 +6,5 @@ Also useful is this macro:
 
 /run local f for i=0,31 do local b=GetPlayerBuff(i,"HELPFUL|CANCELABLE") if b and b>=0 then local t=GetPlayerBuffTexture(b) if t and t:find("Mount") then CancelPlayerBuff(b) f=1 break end end end if not f then UseContainerItem(0,12) end
 
+For this macro I have my mount in slot #12 you will need to change this to whatever slot yours is in.  You can see at the end of the macro UseContainterItem(0,12)...change the 12 to your slot number.
+
