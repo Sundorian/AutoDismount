@@ -1,5 +1,8 @@
 ## Interface: 11200
 ## Title: AutoDismount
-## Notes: Dismounts when interacting with NPCs / objects
-## Author: You
+## Notes: Auto-dismount and cancel shapeshifts for NPCs, merchants, taxis, and gathering
+## Author: Fastshot / Sundorian
+## Version: 1.4
+## SavedVariables: AutoDismountDB
+
 AutoDismount.lua
